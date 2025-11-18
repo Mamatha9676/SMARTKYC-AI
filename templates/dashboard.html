@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SmartKYC AI - Dashboard</title>
+</head>
+<body>
+    <h1>KYC Dashboard</h1>
+    <a href="{{ url_for('index') }}">Upload Another KYC</a>
+    <table border="1" cellpadding="10" cellspacing="0">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>DOB</th>
+                <th>Address</th>
+                <th>ID Type</th>
+                <th>ID Number</th>
+                <th>Status</th>
+                <th>Risk Label</th>
+                <th>Risk Score</th>
+                <th>Document</th>
+                <th>Submitted At</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for kyc in kycs %}
+            <tr>
+                <td>{{ kyc.id }}</td>
+                <td>{{ kyc.name }}</td>
+                <td>{{ kyc.dob }}</td>
+                <td>{{ kyc.address }}</td>
+                <td>{{ kyc.id_type }}</td>
+                <td>{{ kyc.id_number }}</td>
+                <td>{{ kyc.status }}</td>
+                <td>{{ kyc.risk_label }}</td>
+                <td>{{ kyc.risk_score }}</td>
+                <td>
+                    {% if kyc.document_path %}
+                        <a href="{{ url_for('static', filename=kyc.document_path) }}" target="_blank">View</a>
+                    {% else %}
+                        N/A
+                    {% endif %}
+                </td>
+                <td>{{ kyc.created_at }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

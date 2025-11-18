@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SmartKYC AI - Upload KYC</title>
+</head>
+<body>
+    <h1>Upload Your KYC Document</h1>
+    <form action="{{ url_for('upload') }}" method="POST" enctype="multipart/form-data">
+        <label>Name:</label>
+        <input type="text" name="name" required><br><br>
+
+        <label>Date of Birth:</label>
+        <input type="date" name="dob" required><br><br>
+
+        <label>Address:</label>
+        <input type="text" name="address" required><br><br>
+
+        <label>ID Type:</label>
+        <select name="id_type" required>
+            <option value="PAN">PAN</option>
+            <option value="Aadhaar">Aadhaar</option>
+            <option value="Passport">Passport</option>
+        </select><br><br>
+
+        <label>ID Number:</label>
+        <input type="text" name="id_number" required><br><br>
+
+        <label>Upload Document:</label>
+        <input type="file" name="file" required><br><br>
+
+        <button type="submit">Submit KYC</button>
+    </form>
+</body>
+</html>

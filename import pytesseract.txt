@@ -1,0 +1,46 @@
+import pytesseract
+from PIL import Image
+import re
+
+# Make sure Tesseract path is correctly set (for Windows)
+pytesseract.pytesseract.tesseract_cmd = r"C:\Program Files\Tesseract-OCR\tesseract.exe"
+
+def extract_text(image_path):
+    """Extract raw text from the uploaded ID image."""
+    text = pytesseract.image_to_string(Image.open(image_path))
+    return text
+
+def extract_details(text):
+    """Extract key fields like name, DOB, and address from OCR text."""
+    details = {
+        "Name": None,
+        "DOB": None,
+        "Address": None
+    }
+
+    # Convert to uppercase for consistency
+    text = text.upper()
+
+    # Extract Name (simple heuristic)
+    name_match = re.search(r"(NAME|NAM E)[:\-]?\s*([A-Z\s]+)\n", text)
+    if name_match:
+        details["Name"] = name_match.group(2).strip()
+
+    # Extract Date of Birth (common formats)
+    dob_match = re.search(r"(\d{2}[\/\-\.]\d{2}[\/\-\.]\d{4})", text)
+    if dob_match:
+        details["DOB"] = dob_match.group(1)
+
+    # Extract Address
+    address_match = re.search(r"(ADDRESS|ADDR)[:\-]?\s*([\s\S]+)", text)
+    if address_match:
+        raw_address = address_match.group(2)
+        details["Address"] = " ".join(raw_address.splitlines()[:3]).strip()
+
+    return details
+
+def process_document(image_path):
+    """Full OCR + field extraction pipeline."""
+    text = extract_text(image_path)
+    details = extract_details(text)
+    return details

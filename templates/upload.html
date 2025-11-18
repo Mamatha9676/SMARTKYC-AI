@@ -1,0 +1,15 @@
+<!doctype html>
+<html>
+<head>
+  <title>SmartKYC-AI - Upload</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <h1>SmartKYC-AI — Upload ID Document</h1>
+  <form action="/upload" method="post" enctype="multipart/form-data">
+    <label for="document">Choose ID document (jpg/png/pdf):</label><br/>
+    <input type="file" name="document" id="document" accept=".jpg,.jpeg,.png,.pdf" required><br/><br/>
+    <button type="submit">Upload & Verify</button>
+  </form>
+</body>
+</html>
